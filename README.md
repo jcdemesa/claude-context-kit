@@ -2,31 +2,70 @@
 
 Standard Claude context for every new project: a lean `CLAUDE.md`, a decision log, and a linter that keeps them honest.
 
-## Start a project
+## Quick start
 
-Clone the kit once, then bootstrap *into* each project. (Don't use it as a GitHub "template repository": that would copy the kit's own scripts and README into every project.)
+### One-time setup (once per computer)
+
+Download the kit:
 
 ```bash
-git clone git@github.com:<you>/claude-context-kit.git ~/dev/claude-context-kit   # once
-cd /path/to/project
+git clone https://github.com/jcdemesa/claude-context-kit.git ~/dev/claude-context-kit
+```
+
+Optional: install your personal defaults for every project (edit `user/CLAUDE.md` first):
+
+```bash
+~/dev/claude-context-kit/user/install.sh
+```
+
+### Every new project (3 steps)
+
+**1. Go to your project folder** (an empty or existing one):
+
+```bash
+cd /path/to/your/project
+```
+
+**2. Run the kit:**
+
+```bash
 ~/dev/claude-context-kit/bootstrap.sh --stack python
 ```
 
-Update the kit later with `git -C ~/dev/claude-context-kit pull`.
+It asks for the project name and a one-line description (press Enter to accept the defaults), then creates the files. It never overwrites files that already exist.
 
-Options: `--name`, `--description`, `--stack <name|none>`, `--force` (overwrite existing files), `--yes` (no prompts).
+**3. Fill in the blanks.** Open `CLAUDE.md` and replace the `TODO` lines, or start Claude Code in the folder and say:
 
-## New machine (once)
+> Fill in the TODOs in CLAUDE.md based on this project.
+
+Then check it:
 
 ```bash
-./user/install.sh      # installs personal defaults to ~/.claude/CLAUDE.md
+~/dev/claude-context-kit/check-context.sh .
 ```
 
-## After bootstrapping
+That's it. Claude Code now reads `CLAUDE.md` automatically every session.
 
-1. Fill the `TODO`s in `CLAUDE.md`. Keep it under ~80 lines.
-2. Run `~/dev/claude-context-kit/check-context.sh .` (also wire it into a pre-commit hook or CI).
-3. Add a line to CLAUDE.md only when Claude gets something wrong. Delete lines it already gets right.
+### Later
+
+Get the latest kit improvements:
+
+```bash
+git -C ~/dev/claude-context-kit pull
+```
+
+Don't use this repo as a GitHub "template repository": that would copy the kit's own scripts and README into every project. Clone it once and run `bootstrap.sh` instead.
+
+## Options
+
+`bootstrap.sh [target-dir]` accepts: `--stack <name|none>`, `--name`, `--description`, `--force` (overwrite existing files), `--yes` (no prompts).
+
+## Keeping it good
+
+- Keep `CLAUDE.md` under ~80 lines (the checker fails at 100).
+- Add a line only when Claude gets something wrong. Delete lines it already gets right.
+- Log architectural decisions in `docs/decisions.md`. The `Rejected` line stops Claude from re-suggesting ruled-out options.
+- Run `check-context.sh` in a pre-commit hook or CI.
 
 ## What lands in a project
 
