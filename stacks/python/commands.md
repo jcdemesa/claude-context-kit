@@ -1,0 +1,5 @@
+- Setup: `uv sync`
+- Run: `uv run python -m <package>`  <!-- TODO: set entrypoint -->
+- Test: `uv run pytest`  (single: `uv run pytest path/to/test.py::test_name -x`)
+- Lint: `uv run ruff check .`  Format: `uv run ruff format .`
+- Types: `uv run mypy .`

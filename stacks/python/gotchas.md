@@ -1,0 +1,3 @@
+- Use `uv` for everything; never `pip install` into the global interpreter
+- Python version is pinned in `.python-version`; don't bump it casually
+- Dependencies go in `pyproject.toml` (`uv add <pkg>`), not ad-hoc requirements files
